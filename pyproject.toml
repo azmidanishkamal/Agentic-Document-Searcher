@@ -14,7 +14,7 @@ dependencies = [
     "tiktoken",
     "openai",
     "pinecone",
-    "weaviate-client",
+    "weaviate-client>=4.23,<5",  # v4 API (weaviate.classes); unpinned, pip picks 3.x with httpx 0.29
     "python-dotenv",
     "rank-bm25",
     "cohere",
