@@ -42,6 +42,8 @@ pytest for testing.
   maintainer merges it once CI passes.
 - Run live eval jobs one at a time, never in parallel: the Cohere trial key
   allows 10 calls per minute.
+- Before any live run, check the services with `python -m src.health_check`
+  (it costs a fraction of a cent and almost no Pinecone egress).
 - Pinecone is on the free tier with a 1 GB monthly egress limit. Avoid
   unnecessary Pinecone reads, and prefer dense mode for live checks.
 - Don't commit files from `eval_results/`; baselines go in
@@ -49,7 +51,10 @@ pytest for testing.
 
 ## Current milestone
 
-M1 — ingestion pipeline (not yet started).
+M1–M4 done (ingestion, retrieval, agent, eval harness, backend and
+retrieval-mode comparison in `eval_data/m4_comparison.md`). Finishing M4 with
+the Pinecone hybrid run; next: README and write-up, guardrails / red-teaming,
+then the MCP server. The live eval's CI baseline is Pinecone dense.
 
 ## Corpus
 

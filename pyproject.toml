@@ -14,7 +14,7 @@ dependencies = [
     "tiktoken",
     "openai",
     "pinecone",
-    "weaviate-client",
+    "weaviate-client>=4.23,<5",  # v4 API (weaviate.classes); unpinned, pip picks 3.x with httpx 0.29
     "python-dotenv",
     "rank-bm25",
     "cohere",
@@ -42,3 +42,7 @@ target-version = "py311"
 
 [tool.ruff.lint]
 ignore = ["DTZ011"]  # date.today() is fine for fiscal-year cutoffs, not user-facing timestamps
+
+[tool.ruff.lint.per-file-ignores]
+# A health check reports any failure from any SDK instead of crashing on it.
+"src/health_check.py" = ["BLE001"]

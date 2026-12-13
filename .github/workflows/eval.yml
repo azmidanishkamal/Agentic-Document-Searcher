@@ -1,20 +1,23 @@
 name: Live eval
 
 # Manual only: runs real questions against live APIs and costs money
-# (about $0.35 per run with the default questions).
+# (about $0.30 per run with the default questions on Pinecone dense).
+# Defaults to Pinecone dense: Pinecone doesn't expire like the Weaviate
+# sandbox, and dense reads are small, which keeps the free tier's monthly
+# egress limit safe. Run `python -m src.health_check` locally first.
 on:
   workflow_dispatch:
     inputs:
       backend:
         description: Vector DB backend
         type: choice
-        options: [weaviate, pinecone]
-        default: weaviate
+        options: [pinecone, weaviate]
+        default: pinecone
       retrieval_mode:
         description: Retrieval mode (needs eval_data/baselines/ci/<backend>_<mode>.json)
         type: choice
-        options: [hybrid_reranked, hybrid, dense]
-        default: hybrid_reranked
+        options: [dense, hybrid, hybrid_reranked]
+        default: dense
       questions:
         description: Golden question ids, one per question type (q09 excluded)
         type: string
@@ -48,9 +51,10 @@ jobs:
 
       # Pinecone hybrid search builds its BM25 corpus by downloading the whole
       # index unless .cache/bm25 exists. Restore the latest copy; the store
-      # rebuilds it itself if the index's vector count has changed.
+      # rebuilds it itself if the index's vector count has changed. Dense mode
+      # never touches it.
       - name: Restore Pinecone BM25 cache
-        if: inputs.backend == 'pinecone'
+        if: inputs.backend == 'pinecone' && inputs.retrieval_mode != 'dense'
         uses: actions/cache@v4
         with:
           path: .cache/bm25
