@@ -52,9 +52,9 @@ pytest for testing.
 ## Current milestone
 
 M1–M4 done (ingestion, retrieval, agent, eval harness, backend and
-retrieval-mode comparison in `eval_data/m4_comparison.md`). Finishing M4 with
-the Pinecone hybrid run; next: README and write-up, guardrails / red-teaming,
-then the MCP server. The live eval's CI baseline is Pinecone dense.
+retrieval-mode comparison in `eval_data/m4_comparison.md`, all six configs).
+Next: README and write-up, guardrails / red-teaming, then the MCP server.
+The live eval's CI baseline is Pinecone dense.
 
 ## Corpus
 
