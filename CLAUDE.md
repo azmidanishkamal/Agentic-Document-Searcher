@@ -49,13 +49,21 @@ pytest for testing.
 - Don't commit files from `eval_results/`; baselines go in
   `eval_data/baselines/` deliberately.
 - M4 evidence lives in `eval_data/m4/`.
+- The live eval (eval.yml) defaults to Pinecone dense, gated against
+  eval_data/baselines/ci/pinecone_dense.json. If you change the default
+  backend or mode, commit a matching baseline in the same PR.
 
 ## Current milestone
-
-M1–M4 done (ingestion, retrieval, agent, eval harness, backend and
-retrieval-mode comparison in `eval_data/m4_comparison.md`, all six configs).
-Next: README and write-up, guardrails / red-teaming, then the MCP server.
-The live eval's CI baseline is Pinecone dense.
+M1–M4 done; README published. Next, in order:
+1. Guardrails / red-teaming: add injection, investment-advice and off-topic
+   question types to the golden set, scored like negatives; measure before
+   and after adding defenses; update the README.
+2. MCP server (src/mcp_server/): thin wrapper over answer_question with
+   search and answer tools; README section.
+3. Long write-up.
+Notes: Weaviate sandbox expires ~Dec 26, 2026. Re-ingesting after Jan 1,
+2027 needs --years-back 4. Future work: q09 discovery step + fiscal-year
+filter; re-judge with a different model; repeat single-run configs.
 
 ## Corpus
 
