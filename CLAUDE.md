@@ -48,6 +48,7 @@ pytest for testing.
   unnecessary Pinecone reads, and prefer dense mode for live checks.
 - Don't commit files from `eval_results/`; baselines go in
   `eval_data/baselines/` deliberately.
+- M4 evidence lives in `eval_data/m4/`.
 
 ## Current milestone
 

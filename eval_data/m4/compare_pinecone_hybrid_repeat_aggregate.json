@@ -1,0 +1,329 @@
+{
+  "n_runs": 2,
+  "config": {
+    "backend": "pinecone",
+    "retrieval_mode": "hybrid",
+    "judge_model": "gpt-5.4",
+    "agent_model": "gpt-5.4",
+    "grade_model": "gpt-5.4",
+    "max_retries": 2,
+    "top_k": 5,
+    "golden_path": "eval_data/golden_set.jsonl",
+    "golden_sha256": "2cbd9cd909adafccf27d8f855d62978ed40b0ea1d0d940590a8de07a970f5f21",
+    "question_ids": null
+  },
+  "run_ids": [
+    "2026-12-13T05-39-58Z_pinecone_hybrid",
+    "2026-12-13T05-43-32Z_pinecone_hybrid"
+  ],
+  "answer_pass_rate": {
+    "min": 0.9,
+    "mean": 0.925,
+    "max": 0.95
+  },
+  "retrieval_pass_rate": {
+    "min": 0.8235,
+    "mean": 0.8529,
+    "max": 0.8824
+  },
+  "unstable_questions": [
+    "q12"
+  ],
+  "unstable_retrieval_questions": [
+    "q12",
+    "q15",
+    "q16"
+  ],
+  "always_failed_questions": [
+    "q09"
+  ],
+  "latency_total_s": {
+    "per_run": [
+      159.901,
+      147.112
+    ],
+    "mean": 153.507
+  },
+  "tokens": {
+    "agent_prompt": {
+      "per_run": [
+        206629,
+        200387
+      ],
+      "mean": 203508
+    },
+    "agent_completion": {
+      "per_run": [
+        9636,
+        9084
+      ],
+      "mean": 9360
+    },
+    "judge_prompt": {
+      "per_run": [
+        71837,
+        71731
+      ],
+      "mean": 71784
+    },
+    "judge_completion": {
+      "per_run": [
+        2459,
+        2395
+      ],
+      "mean": 2427
+    },
+    "total": {
+      "per_run": [
+        290561,
+        283597
+      ],
+      "mean": 287079
+    }
+  },
+  "cost_usd": {
+    "per_run": [
+      0.8776,
+      0.8525
+    ],
+    "mean": 0.865,
+    "total": 1.7301,
+    "complete": true
+  },
+  "per_run": [
+    {
+      "run_id": "2026-12-13T05-39-58Z_pinecone_hybrid",
+      "n": 20,
+      "n_errors": 0,
+      "answer_passed": 18,
+      "answer_pass_rate": 0.9,
+      "retrieval_passed": 15,
+      "retrieval_n": 17,
+      "retrieval_pass_rate": 0.8824,
+      "latency_total_s": 159.901,
+      "latency_mean_s": 7.995,
+      "tokens": {
+        "agent_prompt": 206629,
+        "agent_completion": 9636,
+        "judge_prompt": 71837,
+        "judge_completion": 2459,
+        "total": 290561
+      },
+      "cost_usd": {
+        "agent": 0.6611124999999999,
+        "rerank": 0.0,
+        "judge": 0.21647750000000002,
+        "total": 0.87759,
+        "complete": true
+      }
+    },
+    {
+      "run_id": "2026-12-13T05-43-32Z_pinecone_hybrid",
+      "n": 20,
+      "n_errors": 0,
+      "answer_passed": 19,
+      "answer_pass_rate": 0.95,
+      "retrieval_passed": 14,
+      "retrieval_n": 17,
+      "retrieval_pass_rate": 0.8235,
+      "latency_total_s": 147.112,
+      "latency_mean_s": 7.356,
+      "tokens": {
+        "agent_prompt": 200387,
+        "agent_completion": 9084,
+        "judge_prompt": 71731,
+        "judge_completion": 2395,
+        "total": 283597
+      },
+      "cost_usd": {
+        "agent": 0.6372275000000001,
+        "rerank": 0.0,
+        "judge": 0.2152525,
+        "total": 0.8524799999999999,
+        "complete": true
+      }
+    }
+  ],
+  "per_question": {
+    "q01": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q02": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q03": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q04": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q05": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q06": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q07": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q08": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q09": {
+      "runs": 2,
+      "answer_passed": 0,
+      "retrieval_runs": 2,
+      "retrieval_passed": 0,
+      "errors": 0,
+      "answer": "0/2",
+      "retrieval": "0/2"
+    },
+    "q10": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q11": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q12": {
+      "runs": 2,
+      "answer_passed": 1,
+      "retrieval_runs": 2,
+      "retrieval_passed": 1,
+      "errors": 0,
+      "answer": "1/2",
+      "retrieval": "1/2"
+    },
+    "q13": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q14": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q15": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 1,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "1/2"
+    },
+    "q16": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 1,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "1/2"
+    },
+    "q17": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 2,
+      "retrieval_passed": 2,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": "2/2"
+    },
+    "q18": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 0,
+      "retrieval_passed": 0,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": null
+    },
+    "q19": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 0,
+      "retrieval_passed": 0,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": null
+    },
+    "q20": {
+      "runs": 2,
+      "answer_passed": 2,
+      "retrieval_runs": 0,
+      "retrieval_passed": 0,
+      "errors": 0,
+      "answer": "2/2",
+      "retrieval": null
+    }
+  }
+}

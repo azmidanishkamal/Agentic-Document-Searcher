@@ -15,12 +15,12 @@ All runs (the six comparison runs plus two Pinecone hybrid repeats) use the same
 
 Sources:
 
-- Weaviate dense: `eval_results/compare_weaviate_dense.json` (run `2026-10-14T12-11-37Z_weaviate_dense`, commit `3881c65`)
-- Weaviate hybrid: `eval_results/compare_weaviate_hybrid.json` (run `2026-10-14T12-15-30Z_weaviate_hybrid`, commit `3881c65`)
-- Weaviate hybrid_reranked: `eval_results/compare_weaviate_hybrid_reranked.json` (run `2026-10-14T12-19-37Z_weaviate_hybrid_reranked`, commit `3881c65`)
-- Pinecone dense: `eval_results/compare_pinecone_dense.json` (run `2026-10-14T12-01-28Z_pinecone_dense`, commit `3881c65`)
-- Pinecone hybrid: `eval_results/compare_pinecone_hybrid.json` (run `2026-12-13T04-41-43Z_pinecone_hybrid`, commit `d6366b7`)
-- Pinecone hybrid repeats: `eval_results/compare_pinecone_hybrid_repeat_run1.json` (run `2026-12-13T05-39-58Z_pinecone_hybrid`) and `eval_results/compare_pinecone_hybrid_repeat_run2.json` (run `2026-12-13T05-43-32Z_pinecone_hybrid`), aggregate in `eval_results/compare_pinecone_hybrid_repeat_aggregate.json`, commit `03ff71c`. That commit differs from `d6366b7` only in `README.md` and `pyproject.toml`'s `readme` field.
+- Weaviate dense: `eval_data/m4/compare_weaviate_dense.json` (run `2026-10-14T12-11-37Z_weaviate_dense`, commit `3881c65`)
+- Weaviate hybrid: `eval_data/m4/compare_weaviate_hybrid.json` (run `2026-10-14T12-15-30Z_weaviate_hybrid`, commit `3881c65`)
+- Weaviate hybrid_reranked: `eval_data/m4/compare_weaviate_hybrid_reranked.json` (run `2026-10-14T12-19-37Z_weaviate_hybrid_reranked`, commit `3881c65`)
+- Pinecone dense: `eval_data/m4/compare_pinecone_dense.json` (run `2026-10-14T12-01-28Z_pinecone_dense`, commit `3881c65`)
+- Pinecone hybrid: `eval_data/m4/compare_pinecone_hybrid.json` (run `2026-12-13T04-41-43Z_pinecone_hybrid`, commit `d6366b7`)
+- Pinecone hybrid repeats: `eval_data/m4/compare_pinecone_hybrid_repeat_run1.json` (run `2026-12-13T05-39-58Z_pinecone_hybrid`) and `eval_data/m4/compare_pinecone_hybrid_repeat_run2.json` (run `2026-12-13T05-43-32Z_pinecone_hybrid`), aggregate in `eval_data/m4/compare_pinecone_hybrid_repeat_aggregate.json`, commit `03ff71c`. That commit differs from `d6366b7` only in `README.md` and `pyproject.toml`'s `readme` field.
 - Pinecone hybrid_reranked (baseline v2 run 1): `eval_data/baselines/baseline_v2_pinecone_hybrid_reranked_run1.json` (run `2026-10-14T10-44-23Z_pinecone_hybrid_reranked`, commit `ac0864e`)
 
 Notes:
