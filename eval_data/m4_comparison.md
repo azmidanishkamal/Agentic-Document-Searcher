@@ -1,6 +1,6 @@
 # M4 backend comparison
 
-All six runs use the same golden set (sha256 `2cbd9cd909ad…`, 20 questions), agent/judge model `gpt-5.4`, top_k=5, max_retries=2.
+All runs (the six comparison runs plus two Pinecone hybrid repeats) use the same golden set (sha256 `2cbd9cd909ad…`, 20 questions), agent/judge model `gpt-5.4`, top_k=5, max_retries=2.
 
 | Config | Answers passed | Retrieval passed | Mean latency (s) | p50 latency (s) | Total tokens | Cost (USD) | Rerank searches |
 |---|---|---|---|---|---|---|---|
@@ -8,16 +8,19 @@ All six runs use the same golden set (sha256 `2cbd9cd909ad…`, 20 questions), a
 | Weaviate hybrid | 19/20 | 16/17 | 9.29 | 6.25 | 299,359 | $0.9196 | 0 |
 | Weaviate hybrid_reranked | 19/20 | 16/17 | 10.04 | 7.26 | 309,367 | $1.0124 | 30 |
 | Pinecone dense | 19/20 | 14/17 | 9.00 | 6.65 | 278,283 | $0.8349 | 0 |
-| Pinecone hybrid | 19/20 | 14/17 | 10.97 | 5.57 | 288,453 | $0.8697 | 0 |
+| Pinecone hybrid | 19/20 | 14/17 | 10.97† | 5.57 | 288,453 | $0.8697 | 0 |
+| Pinecone hybrid (repeat 1) | 18/20 | 15/17 | 8.00 | 5.94 | 290,561 | $0.8776 | 0 |
+| Pinecone hybrid (repeat 2) | 19/20 | 14/17 | 7.36 | 5.34 | 283,597 | $0.8525 | 0 |
 | Pinecone hybrid_reranked (baseline v2 run 1) | 19/20 | 16/17 | 10.14 | 6.77 | 309,191 | $0.9875 | 30 |
 
 Sources:
 
-- Weaviate dense: `eval_results/compare_weaviate_dense.json` (run `2026-10-14T12-11-37Z_weaviate_dense`, commit `3881c65`)
-- Weaviate hybrid: `eval_results/compare_weaviate_hybrid.json` (run `2026-10-14T12-15-30Z_weaviate_hybrid`, commit `3881c65`)
-- Weaviate hybrid_reranked: `eval_results/compare_weaviate_hybrid_reranked.json` (run `2026-10-14T12-19-37Z_weaviate_hybrid_reranked`, commit `3881c65`)
-- Pinecone dense: `eval_results/compare_pinecone_dense.json` (run `2026-10-14T12-01-28Z_pinecone_dense`, commit `3881c65`)
-- Pinecone hybrid: `eval_results/compare_pinecone_hybrid.json` (run `2026-12-13T04-41-43Z_pinecone_hybrid`, commit `d6366b7`)
+- Weaviate dense: `eval_data/m4/compare_weaviate_dense.json` (run `2026-10-14T12-11-37Z_weaviate_dense`, commit `3881c65`)
+- Weaviate hybrid: `eval_data/m4/compare_weaviate_hybrid.json` (run `2026-10-14T12-15-30Z_weaviate_hybrid`, commit `3881c65`)
+- Weaviate hybrid_reranked: `eval_data/m4/compare_weaviate_hybrid_reranked.json` (run `2026-10-14T12-19-37Z_weaviate_hybrid_reranked`, commit `3881c65`)
+- Pinecone dense: `eval_data/m4/compare_pinecone_dense.json` (run `2026-10-14T12-01-28Z_pinecone_dense`, commit `3881c65`)
+- Pinecone hybrid: `eval_data/m4/compare_pinecone_hybrid.json` (run `2026-12-13T04-41-43Z_pinecone_hybrid`, commit `d6366b7`)
+- Pinecone hybrid repeats: `eval_data/m4/compare_pinecone_hybrid_repeat_run1.json` (run `2026-12-13T05-39-58Z_pinecone_hybrid`) and `eval_data/m4/compare_pinecone_hybrid_repeat_run2.json` (run `2026-12-13T05-43-32Z_pinecone_hybrid`), aggregate in `eval_data/m4/compare_pinecone_hybrid_repeat_aggregate.json`, commit `03ff71c`. That commit differs from `d6366b7` only in `README.md` and `pyproject.toml`'s `readme` field.
 - Pinecone hybrid_reranked (baseline v2 run 1): `eval_data/baselines/baseline_v2_pinecone_hybrid_reranked_run1.json` (run `2026-10-14T10-44-23Z_pinecone_hybrid_reranked`, commit `ac0864e`)
 
 Notes:
@@ -26,8 +29,29 @@ Notes:
 - Cost is the run's `cost_usd.total` (agent + judge + rerank). The baseline costs were recomputed with the same pricing as the compare runs (commit `3881c65`).
 - Retrieval is scored only on questions with a retrieval verdict (17 of 20).
 - Pinecone hybrid was rerun on 2026-12-13, two months after the other runs. The first attempt hit Pinecone's monthly egress limit (15/20 questions failed with a 429). Between `3881c65` and `d6366b7`, the retrieval and eval code only gained the local BM25 corpus cache, ruff formatting, and logging of search queries. Ranking, fusion, prompts and pricing are unchanged, and the Pinecone index wasn't re-ingested (3,475 vectors), so the run is comparable with the others.
-- Pinecone hybrid matches Pinecone dense (14/17 retrieval) rather than Weaviate hybrid (16/17): it fails retrieval on q09, q12 and q15, the same three as Pinecone dense, where Weaviate hybrid fails only q12. Both backends fuse dense and keyword results with the same RRF (`src/retrieval/fusion.py`), so the difference is in the keyword leg: Pinecone uses a local `rank_bm25` BM25Okapi index (`src/retrieval/keyword_search.py`), while Weaviate uses its native BM25. Adding Cohere reranking (hybrid_reranked) brings both backends to 16/17. The hybrid configs were each run once, so the gap isn't confirmed by repeats; the closest evidence is that the three baseline v2 runs (Pinecone hybrid_reranked) all scored exactly 16/17 retrieval, failing only q09, so verdicts on this set are fairly stable between runs.
+- † **Inflated latency.** The comparison run started without the BM25 cache, so its first question (q01) also downloaded the index text and built the cache. q01 took 73.3 s, and the log shows the cache being written about 69 s into it. Every other question took 3.7–21.5 s, and without q01 the mean is 7.69 s over 19 questions. The two repeat runs loaded the cache from disk (q01 took 6.5 s and 5.1 s) and averaged 8.00 s and 7.36 s. The comparison run's verdicts are kept as its result; only its mean latency is distorted. All Pinecone hybrid runs were measured two months after the October runs, so latency comparisons across those dates are rough.
+- **Pinecone hybrid vs Weaviate hybrid: the gap mostly held.** Pinecone hybrid scored 14, 15 and 14/17 on retrieval across its three runs, below Weaviate hybrid's 16/17 every time but only one question behind in repeat 1. Two caveats:
+  - Weaviate hybrid ran only once.
+  - Pinecone hybrid's misses change between runs: q09 failed in all three, q12 and q15 in two, and q16 in one (see the table below).
+
+  So the gap is consistent in direction but small, and it isn't confirmed on the Weaviate side. Both backends fuse dense and keyword results with the same RRF (`src/retrieval/fusion.py`), so if the gap is real it comes from the keyword leg: Pinecone uses a local `rank_bm25` BM25Okapi index (`src/retrieval/keyword_search.py`), while Weaviate uses its native BM25. Adding Cohere reranking (hybrid_reranked) brings both backends to 16/17.
+- **Stability depends on the config.** The three baseline v2 runs (Pinecone hybrid_reranked) all scored 19/20 and 16/17 with no flipped verdicts. Pinecone hybrid flipped three retrieval verdicts (q12, q15, q16) and one answer verdict: q12's rubric answer failed in repeat 1, giving 18/20.
 - The baseline is the first of three runs; across all three, baseline v2 scored 19/20 every time.
+
+## Pinecone hybrid across its three runs
+
+Verdicts shown as answer / retrieval, for the questions that failed in at least one run. Every other question passed both checks in all three runs. None of these questions retried except q09 (2 retries each time).
+
+| Question | Comparison run | Repeat 1 | Repeat 2 |
+|---|---|---|---|
+| q09 | FAIL / FAIL | FAIL / FAIL | FAIL / FAIL |
+| q12 | PASS / FAIL | FAIL / FAIL | PASS / PASS |
+| q15 | PASS / FAIL | PASS / PASS | PASS / FAIL |
+| q16 | PASS / PASS | PASS / PASS | PASS / FAIL |
+
+- **q12, repeat 1:** as in the comparison run, the first search lacked Constellation's statement that it doesn't anticipate difficulty obtaining fuel. The grader accepted it anyway, so there was no retry, and this time the answer also left the point out and failed the rubric. In repeat 2, the first search found that statement.
+- **q15:** repeat 1 retrieved Cameco's per-mine production table. The comparison run and repeat 2 got only the totals.
+- **q16, repeat 2:** the totals ($320.2M in 2023 and $448.7M in 2025) were retrieved, but not the segment-level explanation of the growth. The answer still passed.
 
 ## Questions whose verdicts differ between configs
 

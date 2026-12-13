@@ -1,0 +1,1771 @@
+{
+  "run": {
+    "run_id": "2026-10-14T12-15-30Z_weaviate_hybrid",
+    "started_at": "2026-10-14T12:15:30.428400+00:00",
+    "finished_at": "2026-10-14T12:19:32.548204+00:00",
+    "git_commit": "3881c65",
+    "config": {
+      "backend": "weaviate",
+      "retrieval_mode": "hybrid",
+      "judge_model": "gpt-5.4",
+      "agent_model": "gpt-5.4",
+      "grade_model": "gpt-5.4",
+      "max_retries": 2,
+      "top_k": 5,
+      "golden_path": "eval_data/golden_set.jsonl",
+      "golden_sha256": "2cbd9cd909adafccf27d8f855d62978ed40b0ea1d0d940590a8de07a970f5f21",
+      "question_ids": null
+    }
+  },
+  "summary": {
+    "n": 20,
+    "n_errors": 0,
+    "answer_passed": 19,
+    "answer_pass_rate": 0.95,
+    "retrieval_n": 17,
+    "retrieval_passed": 16,
+    "retrieval_pass_rate": 0.9412,
+    "by_question_type": {
+      "single_fact_lookup": {
+        "n": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      },
+      "single_fact_lookup_table": {
+        "n": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "multi_chunk_synthesis": {
+        "n": 3,
+        "passed": 2,
+        "pass_rate": 0.6667
+      },
+      "cross_company_comparison": {
+        "n": 2,
+        "passed": 2,
+        "pass_rate": 1.0
+      },
+      "exact_term_keyword": {
+        "n": 2,
+        "passed": 2,
+        "pass_rate": 1.0
+      },
+      "temporal": {
+        "n": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      },
+      "negative_unanswerable": {
+        "n": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      }
+    },
+    "by_scoring_mode": {
+      "reference": {
+        "n": 15,
+        "passed": 15,
+        "pass_rate": 1.0
+      },
+      "rubric": {
+        "n": 2,
+        "passed": 1,
+        "pass_rate": 0.5
+      },
+      "negative": {
+        "n": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      }
+    },
+    "latency_s": {
+      "total": 185.839,
+      "mean": 9.292,
+      "p50": 6.248,
+      "max": 26.426
+    },
+    "tokens": {
+      "agent_prompt": 211772,
+      "agent_completion": 11354,
+      "judge_prompt": 73890,
+      "judge_completion": 2343
+    },
+    "rerank_searches": 0,
+    "cost_usd": {
+      "agent": 0.6997399999999999,
+      "rerank": 0.0,
+      "judge": 0.21986999999999998,
+      "total": 0.9196099999999999,
+      "complete": true
+    },
+    "mean_retry_count": 0.5
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What percentage ownership stake did Cameco acquire in Westinghouse, and who holds the remaining interest?",
+      "question_type": "single_fact_lookup",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "Cameco holds a 49% equity-accounted interest in Westinghouse, acquired in partnership with Brookfield (which holds the remaining 51%). The acquisition closed on November 7, 2023.",
+      "agent": {
+        "answer": "Cameco acquired a 49% beneficial ownership stake in Westinghouse, and Brookfield holds the remaining 51% interest [ba0128be-5495-5ce6-8b52-8125fd1f2956].",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "ba0128be-5495-5ce6-8b52-8125fd1f2956",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2023,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312524075464/0001193125-24-075464-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "ba0128be-5495-5ce6-8b52-8125fd1f2956",
+          "a0849a79-f4c8-5380-8080-8e0129898b1e",
+          "680d5ef6-48c1-5209-a6ce-3ab29249b9b1",
+          "85a493a0-5bf5-5e19-ba81-30274dbf89a6",
+          "c484276b-5f00-5e5a-a924-9629fb8fbdcc"
+        ],
+        "latency_s": 6.267
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer matches the key facts asked: Cameco acquired a 49% stake in Westinghouse, and Brookfield holds the remaining 51%."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved chunks explicitly state that Cameco beneficially owns a 49% equity-accounted interest in Westinghouse and that Brookfield holds the remaining 51%; they also note the acquisition closed on November 7, 2023.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4172,
+            "completion_tokens": 98
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4343,
+            "completion_tokens": 300
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 481,
+            "completion_tokens": 46
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3834,
+            "completion_tokens": 63
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0272575,
+        "rerank": 0.0,
+        "judge": 0.0124225,
+        "total": 0.03968
+      }
+    },
+    {
+      "id": "q02",
+      "question": "What was Cameco's net earnings attributable to equity holders for fiscal year 2023, in Canadian dollars?",
+      "question_type": "single_fact_lookup_table",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "$361 million CAD",
+      "agent": {
+        "answer": "Cameco\u2019s net earnings attributable to equity holders for fiscal year 2023 were C$360,847 thousand (about C$360.8 million). [c376f4cb-30e2-589e-acb1-517491e267f5]",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "c376f4cb-30e2-589e-acb1-517491e267f5",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2023,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312524075464/0001193125-24-075464-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "72f17969-4cf6-5eba-80e2-38c4dd7dcadb",
+          "40bbf1e0-6d3c-5ca7-b380-f568becd8ffe",
+          "ae597b78-ee5b-52cd-91ba-8e28539f8450",
+          "1b6fae39-7bbb-54b1-aa7a-b92ec541763f",
+          "c376f4cb-30e2-589e-acb1-517491e267f5"
+        ],
+        "latency_s": 5.096
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer gives C$360,847 thousand, which equals about C$360.8 million and reasonably rounds to the reference value of C$361 million CAD for fiscal 2023."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved chunks explicitly state Cameco\u2019s 2023 net earnings attributable to equity holders as 360.847 million Canadian dollars, i.e. about $361 million CAD. This matches the reference.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4089,
+            "completion_tokens": 102
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4260,
+            "completion_tokens": 204
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 450,
+            "completion_tokens": 53
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3713,
+            "completion_tokens": 55
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0254625,
+        "rerank": 0.0,
+        "judge": 0.0120275,
+        "total": 0.037489999999999996
+      }
+    },
+    {
+      "id": "q03",
+      "question": "What was Centrus Energy's total revenue for fiscal year 2025, in US dollars?",
+      "question_type": "single_fact_lookup_table",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "$448.7 million USD",
+      "agent": {
+        "answer": "Centrus Energy\u2019s total revenue for fiscal year 2025 was $448.7 million.[e417791d-0324-5eed-b96c-73dfe147a9b7][7841c08a-4eb1-579c-95c0-4d9dec03ce8b]",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "e417791d-0324-5eed-b96c-73dfe147a9b7",
+            "company": "Centrus Energy Corp.",
+            "ticker": "LEU",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/0001628280-26-007117-index.htm"
+          },
+          {
+            "chunk_id": "7841c08a-4eb1-579c-95c0-4d9dec03ce8b",
+            "company": "Centrus Energy Corp.",
+            "ticker": "LEU",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/0001628280-26-007117-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "e417791d-0324-5eed-b96c-73dfe147a9b7",
+          "7841c08a-4eb1-579c-95c0-4d9dec03ce8b",
+          "aa20bc41-945b-5480-9017-6bf44991ef71",
+          "078ed0eb-40dc-59b9-9366-b865a797d6e8",
+          "71f0dd2f-566f-5d1e-83e1-13b0a9868fd1"
+        ],
+        "latency_s": 4.593
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer states Centrus Energy's fiscal year 2025 total revenue as $448.7 million, which matches the reference answer. No incorrect additional claims are included."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved FY2025 10-K chunks explicitly state Centrus Energy's total revenue for the year ended December 31, 2025 as $448.7 million, which matches the reference.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4195,
+            "completion_tokens": 141
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4366,
+            "completion_tokens": 151
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 462,
+            "completion_tokens": 49
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3816,
+            "completion_tokens": 55
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0257825,
+        "rerank": 0.0,
+        "judge": 0.012254999999999999,
+        "total": 0.0380375
+      }
+    },
+    {
+      "id": "q04",
+      "question": "What were Constellation Energy's total operating revenues for fiscal year 2024, in US dollars?",
+      "question_type": "single_fact_lookup_table",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "$23,568 million (~$23.6 billion) USD",
+      "agent": {
+        "answer": "Constellation Energy's total operating revenues for fiscal year 2024 were $23,568 million (USD). [1b94ef24-f0a1-5fa6-be7a-c1e313a1d3c8]",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "1b94ef24-f0a1-5fa6-be7a-c1e313a1d3c8",
+            "company": "Constellation Energy Corporation",
+            "ticker": "CEG",
+            "fiscal_year": 2024,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827525000023/0001868275-25-000023-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "e931e7ca-ca8a-5cba-8e9a-42dd013a92e9",
+          "8d722c57-e284-5a0f-8e34-718e80457fc5",
+          "04541853-6b85-5736-8791-92db650df754",
+          "1b94ef24-f0a1-5fa6-be7a-c1e313a1d3c8",
+          "36c65b4b-7e93-5926-84ab-322155618921"
+        ],
+        "latency_s": 4.588
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer states Constellation Energy's fiscal 2024 total operating revenues as $23,568 million USD, which matches the reference exactly."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved FY2024 10-K chunks explicitly show Constellation Energy's 2024 Consolidated Statements of Operations with Total operating revenues of $23,568 million. This matches the reference for fiscal year 2024.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3823,
+            "completion_tokens": 100
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3994,
+            "completion_tokens": 147
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 452,
+            "completion_tokens": 44
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3446,
+            "completion_tokens": 61
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.023247499999999997,
+        "rerank": 0.0,
+        "judge": 0.01132,
+        "total": 0.0345675
+      }
+    },
+    {
+      "id": "q05",
+      "question": "What was NuScale Power's net loss for fiscal year 2024, in US dollars?",
+      "question_type": "single_fact_lookup_table",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "A net loss of $348,387 thousand (~$348.4 million) USD. (FY2023 net loss was $180,115 thousand; FY2022 was $141,573 thousand.)",
+      "agent": {
+        "answer": "NuScale Power\u2019s net loss for fiscal year 2024 was $(348,387) thousand, i.e., a net loss of $348.387 million [96d0219d-ddd1-5d73-9efc-f8ace0203cb7].",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "96d0219d-ddd1-5d73-9efc-f8ace0203cb7",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2024,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296625000024/0001822966-25-000024-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "f3f42538-6df4-5ea8-b7e1-d9f66bde6cfd",
+          "96d0219d-ddd1-5d73-9efc-f8ace0203cb7",
+          "a11298dc-bca8-5501-8c8e-ca6eefa294b2",
+          "e8830c2d-95b7-5cfd-b924-2354a831096c",
+          "d8bd419a-ea0b-539f-a360-fafdd47f9b67"
+        ],
+        "latency_s": 4.546
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer matches the reference: NuScale Power's FY2024 net loss was $348,387 thousand, correctly restated as about $348.387 million USD."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved FY2024 10-K chunk explicitly lists NuScale Power\u2019s 2024 net loss as $(348,387) thousand, which matches the reference, and also includes the comparative 2023 and 2022 figures. Therefore all needed facts are present.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3993,
+            "completion_tokens": 104
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4164,
+            "completion_tokens": 127
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 484,
+            "completion_tokens": 49
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3648,
+            "completion_tokens": 69
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0238575,
+        "rerank": 0.0,
+        "judge": 0.012100000000000001,
+        "total": 0.0359575
+      }
+    },
+    {
+      "id": "q06",
+      "question": "How much electricity does a single NuScale Power Module (NPM) produce?",
+      "question_type": "single_fact_lookup",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "Each NuScale Power Module (NPM) is capable of producing 77 MWe.",
+      "agent": {
+        "answer": "A single NuScale Power Module (NPM) is capable of producing 77 MWe.[9e9707a2-37e3-5b8d-9648-023d821585a5][3cba7da5-a6dc-561d-a724-a7f4e5eeb68d][28edb695-cdbc-586e-9dfa-98aa2606d68f]",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "9e9707a2-37e3-5b8d-9648-023d821585a5",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2024,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296625000024/0001822966-25-000024-index.htm"
+          },
+          {
+            "chunk_id": "3cba7da5-a6dc-561d-a724-a7f4e5eeb68d",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296626000018/0001822966-26-000018-index.htm"
+          },
+          {
+            "chunk_id": "28edb695-cdbc-586e-9dfa-98aa2606d68f",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296626000018/0001822966-26-000018-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "fd7307aa-7147-5063-bf34-b49ab998a237",
+          "9e9707a2-37e3-5b8d-9648-023d821585a5",
+          "3cba7da5-a6dc-561d-a724-a7f4e5eeb68d",
+          "0b08aba7-8746-50e6-b3b4-10e078cb5bdd",
+          "28edb695-cdbc-586e-9dfa-98aa2606d68f"
+        ],
+        "latency_s": 5.191
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer states that a single NuScale Power Module produces 77 MWe, which matches the reference exactly."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved chunks explicitly state that each NuScale Power Module is capable of producing or can generate 77 MWe, which matches the required fact.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4015,
+            "completion_tokens": 186
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4186,
+            "completion_tokens": 164
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 492,
+            "completion_tokens": 37
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3647,
+            "completion_tokens": 44
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0257525,
+        "rerank": 0.0,
+        "judge": 0.0115625,
+        "total": 0.037315
+      }
+    },
+    {
+      "id": "q07",
+      "question": "What U-235 concentration range defines HALEU, according to Centrus Energy's 10-K?",
+      "question_type": "single_fact_lookup",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "HALEU (High-Assay Low-Enriched Uranium) has a U-235 concentration between 5% and 20%, versus standard LEU which is enriched below 5% U-235.",
+      "agent": {
+        "answer": "According to Centrus Energy\u2019s 10-K, HALEU is defined as uranium enriched so that the U-235 concentration is between 5% and 20%. The filing contrasts this with LEU used in existing reactors, which is below 5% U-235 [d278f6e0-b650-5a71-a075-dc8854fda0fa].",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "d278f6e0-b650-5a71-a075-dc8854fda0fa",
+            "company": "Centrus Energy Corp.",
+            "ticker": "LEU",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/0001628280-26-007117-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "d278f6e0-b650-5a71-a075-dc8854fda0fa",
+          "a93fb239-a695-5114-b0d0-b142d5730199",
+          "c08cd0ae-e394-5977-8447-e181c4a8de7b",
+          "0c5f55c1-c3ee-554e-b92a-f05ddc58efca",
+          "faf880ca-048a-590f-855f-d261caaa8670"
+        ],
+        "latency_s": 4.91
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer correctly states that HALEU is uranium with U-235 concentration between 5% and 20%, matching the reference, and its added contrast with LEU below 5% is also consistent."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved Centrus 10-K chunks explicitly state that existing reactors use LEU with U-235 concentration below 5% and that HALEU is enriched so the U-235 concentration is between 5% and 20%. These are all the key facts needed.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3810,
+            "completion_tokens": 125
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3981,
+            "completion_tokens": 160
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 509,
+            "completion_tokens": 57
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3466,
+            "completion_tokens": 70
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.023752500000000003,
+        "rerank": 0.0,
+        "judge": 0.011842499999999999,
+        "total": 0.035595
+      }
+    },
+    {
+      "id": "q08",
+      "question": "What was Cameco's combined 2024 production (its share) from the McArthur River/Key Lake and Cigar Lake tier-one operations?",
+      "question_type": "multi_chunk_synthesis",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "Approximately 23.4 million lbs U3O8 combined: 14.2 million lbs from McArthur River/Key Lake plus 9.2 million lbs from Cigar Lake. (This matches the 23.4M lb 'Total' figure in Cameco's consolidated uranium production table, which also includes Rabbit Lake and US ISR at ~0.)",
+      "agent": {
+        "answer": "Cameco\u2019s combined 2024 production (its share) from the McArthur River/Key Lake and Cigar Lake tier-one operations was 23.4 million pounds U3O8, consisting of 14.2 million pounds from McArthur River/Key Lake and 9.2 million pounds from Cigar Lake [5f9924b6-4873-5fe6-bc77-7e30a376930e].",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "5f9924b6-4873-5fe6-bc77-7e30a376930e",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2025,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312526116229/0001193125-26-116229-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "5f9924b6-4873-5fe6-bc77-7e30a376930e",
+          "1c3a27d1-ffdc-5ac2-a9d9-22b7262f672a",
+          "1488cef1-0aec-545e-983a-d89458d4163f",
+          "5002be88-85da-5f78-af13-bba016162d14",
+          "dd4345c1-af34-553a-9eb2-cffc4d28599d"
+        ],
+        "latency_s": 6.039
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer matches the reference exactly: 23.4 million lbs U3O8 combined, made up of 14.2 million lbs from McArthur River/Key Lake and 9.2 million lbs from Cigar Lake."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved chunks include Cameco\u2019s 2024 uranium production table showing McArthur River/Key Lake at 14.2 million lbs, Cigar Lake at 9.2 million lbs, and Total at 23.4 million lbs, which is exactly the combined 2024 production asked for.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4188,
+            "completion_tokens": 140
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4359,
+            "completion_tokens": 294
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 562,
+            "completion_tokens": 62
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3880,
+            "completion_tokens": 76
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0278775,
+        "rerank": 0.0,
+        "judge": 0.013175000000000001,
+        "total": 0.0410525
+      }
+    },
+    {
+      "id": "q09",
+      "question": "What are Constellation Energy's largest growth initiatives disclosed across its 10-Ks for fiscal years 2024 and 2025, and what is the approximate dollar scale of each?",
+      "question_type": "multi_chunk_synthesis",
+      "eval_type": "rubric",
+      "scoring_mode": "rubric",
+      "golden_answer": "",
+      "agent": {
+        "answer": "Across the provided 10-K excerpts, the largest disclosed growth initiatives and their approximate dollar scales are:\n\n- **Calpine acquisition (fiscal 2025 10-K):** Constellation says its growth strategy \u201cwas realized, in part, with the acquisition of Calpine,\u201d and notes that its liquidity supports \u201cthe cash consideration used to close on our acquisition of Calpine.\u201d However, the excerpt does **not** state the dollar amount of that acquisition, so its scale is not quantifiable from the provided filings [f5bc8217-9fd9-5aec-bdfd-1f72fc644c7a] [cea09916-fa9a-5d4b-89e5-1720ce02f7b7].\n\n- **2026\u20132027 growth capital program, inclusive of Calpine (fiscal 2025 10-K):** Constellation discloses **$3.9 billion of growth capital expenditures** within its capital expenditure outlook. The filing says this includes the **planned restart of Crane, nuclear uprates, co-location infrastructure, and license renewals** [cea09916-fa9a-5d4b-89e5-1720ce02f7b7].\n\n- **Crane Clean Energy Center restart (fiscal 2024 10-K):** Constellation estimates the restart of Three Mile Island Unit 1, renamed Crane, will require **approximately $1.6 billion** of capital expenditures funded from cash from operations, with an estimated in-service date of 2028 [6349db16-06f0-5332-a466-95ec5fb31a12].\n\n- **2024\u20132025 organic growth capital plan (fiscal 2023 10-K, covering announced strategy for 2024 and 2025):** Constellation committed **$875 million of growth capital expenditures over the next two years**, including **nuclear uprates and license renewals, wind repowering, and hydrogen with policy support** [c54d1fcc-9f36-5542-89bd-e37e593d8aa4].\n\nThe excerpts also describe growth categories without giving separate dollar amounts, including opportunistic energy acquisitions, generation development, customer clean-energy solutions, advanced nuclear, CCUS, battery storage, and solar [f5bc8217-9fd9-5aec-bdfd-1f72fc644c7a] [46b76acc-2efe-5032-89b1-f1e4964405ef].",
+        "answerable": true,
+        "retry_count": 2,
+        "citations": [
+          {
+            "chunk_id": "f5bc8217-9fd9-5aec-bdfd-1f72fc644c7a",
+            "company": "Constellation Energy Corporation",
+            "ticker": "CEG",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000032/0001868275-26-000032-index.htm"
+          },
+          {
+            "chunk_id": "cea09916-fa9a-5d4b-89e5-1720ce02f7b7",
+            "company": "Constellation Energy Corporation",
+            "ticker": "CEG",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000032/0001868275-26-000032-index.htm"
+          },
+          {
+            "chunk_id": "6349db16-06f0-5332-a466-95ec5fb31a12",
+            "company": "Constellation Energy Corporation",
+            "ticker": "CEG",
+            "fiscal_year": 2024,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827525000023/0001868275-25-000023-index.htm"
+          },
+          {
+            "chunk_id": "c54d1fcc-9f36-5542-89bd-e37e593d8aa4",
+            "company": "Constellation Energy Corporation",
+            "ticker": "CEG",
+            "fiscal_year": 2023,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827524000014/0001868275-24-000014-index.htm"
+          },
+          {
+            "chunk_id": "46b76acc-2efe-5032-89b1-f1e4964405ef",
+            "company": "Constellation Energy Corporation",
+            "ticker": "CEG",
+            "fiscal_year": 2024,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827525000023/0001868275-25-000023-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "f5bc8217-9fd9-5aec-bdfd-1f72fc644c7a",
+          "cea09916-fa9a-5d4b-89e5-1720ce02f7b7",
+          "b843e521-6753-503d-bf05-4fb40598d4c2",
+          "c54d1fcc-9f36-5542-89bd-e37e593d8aa4",
+          "46b76acc-2efe-5032-89b1-f1e4964405ef",
+          "6349db16-06f0-5332-a466-95ec5fb31a12"
+        ],
+        "latency_s": 26.426
+      },
+      "answer_score": {
+        "passed": false,
+        "reason": "The answer identifies Crane and gives the approximate $1.6 billion scale, but it fails the rubric by not identifying the Calpine acquisition\u2019s approximate scale and instead says it is not quantifiable, while also adding other initiatives beyond the required two. The key omission is the roughly $22 billion Calpine acquisition disclosed in FY2025."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved chunks identify both initiatives and their scale: FY2024 discloses the Crane Clean Energy Center restart (restart of Three Mile Island Unit 1) at approximately $1.6 billion, and FY2025 discloses the Calpine acquisition as a major growth initiative, with capital needs tied to closing the acquisition referenced in FY2025. The key initiatives asked for are present across the two 10-Ks.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4499,
+            "completion_tokens": 683
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4094,
+            "completion_tokens": 288
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 494,
+            "completion_tokens": 55
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4019,
+            "completion_tokens": 435
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 533,
+            "completion_tokens": 60
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4670,
+            "completion_tokens": 346
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 1049,
+            "completion_tokens": 82
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4110,
+            "completion_tokens": 101
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.07377750000000001,
+        "rerank": 0.0,
+        "judge": 0.0156425,
+        "total": 0.08942000000000001
+      }
+    },
+    {
+      "id": "q10",
+      "question": "What NuScale power-plant configuration is being deployed for the RoPower project in Romania, and what is its approximate electric output?",
+      "question_type": "multi_chunk_synthesis",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "A VOYGR-6 plant (six NuScale Power Modules) is being deployed for the RoPower project at the Doicesti Power Station site in Romania, for an approximate gross electric output of ~462 MWe (6 x 77 MWe per module).",
+      "agent": {
+        "answer": "For the RoPower project in Romania, NuScale states that the plant configuration is a VOYGR-6 / 6-unit design using six 77 MWe NuScale Power Modules at the Doicesti site [b5532758-4ce5-5fb5-8eed-7404ebd60319][52e97515-8305-5f05-95e9-3b799ef4fb95]. That implies an approximate total electric output of about 462 MWe (6 \u00d7 77 MWe) [52e97515-8305-5f05-95e9-3b799ef4fb95].",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "b5532758-4ce5-5fb5-8eed-7404ebd60319",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2023,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296624000039/0001822966-24-000039-index.htm"
+          },
+          {
+            "chunk_id": "52e97515-8305-5f05-95e9-3b799ef4fb95",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296626000018/0001822966-26-000018-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "16964f60-53ce-5616-9447-f49cd805749f",
+          "b5532758-4ce5-5fb5-8eed-7404ebd60319",
+          "52e97515-8305-5f05-95e9-3b799ef4fb95",
+          "240db878-b954-540f-a951-c0b28ece568e",
+          "458cb5a7-7358-546b-92dc-defde3bd8e89"
+        ],
+        "latency_s": 6.24
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer matches the reference: it identifies the RoPower deployment as a VOYGR-6 configuration with six 77 MWe modules at Doicesti and correctly derives the approximate total output as 462 MWe."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved chunks state that the Romania/Doicesti project is a VOYGR-6 plant using six modules, and specify NuScale\u2019s 6-unit 77 MWe design. From that, the approximate plant output (~462 MWe gross) is directly supported by the chunks.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3609,
+            "completion_tokens": 207
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3780,
+            "completion_tokens": 207
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 584,
+            "completion_tokens": 59
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3277,
+            "completion_tokens": 73
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0246825,
+        "rerank": 0.0,
+        "judge": 0.0116325,
+        "total": 0.036315
+      }
+    },
+    {
+      "id": "q11",
+      "question": "How did Cameco's and Centrus Energy's net income compare for fiscal year 2023?",
+      "question_type": "cross_company_comparison",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "Cameco reported net earnings attributable to equity holders of $361 million CAD for FY2023. Centrus Energy reported net income of $84.4 million USD for FY2023. The figures are in different currencies (CAD vs USD), so they cannot be compared directly without currency conversion; the two companies also differ enormously in scale and business model (Cameco: uranium mining + fuel services + Westinghouse; Centrus: uranium enrichment/HALEU technical services).",
+      "agent": {
+        "answer": "For fiscal year 2023, Cameco reported net earnings attributable to equity holders of CAD 361 million [3b4df09f-7d5a-51f0-b6a3-ccf84f630421]. Centrus Energy reported net income and comprehensive income of USD 84.4 million for 2023 [372ba757-cf27-555e-85f3-8358bd57676e].\n\nBecause the two companies report in different currencies (Cameco in CAD and Centrus in USD), the figures cannot be directly compared without a currency conversion that is not provided in the excerpts [3b4df09f-7d5a-51f0-b6a3-ccf84f630421] [372ba757-cf27-555e-85f3-8358bd57676e].",
+        "answerable": true,
+        "retry_count": 1,
+        "citations": [
+          {
+            "chunk_id": "3b4df09f-7d5a-51f0-b6a3-ccf84f630421",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2023,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312524075464/0001193125-24-075464-index.htm"
+          },
+          {
+            "chunk_id": "372ba757-cf27-555e-85f3-8358bd57676e",
+            "company": "Centrus Energy Corp.",
+            "ticker": "LEU",
+            "fiscal_year": 2023,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1065059/000106505924000013/0001065059-24-000013-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "3b4df09f-7d5a-51f0-b6a3-ccf84f630421",
+          "7e036239-e722-5304-b106-f58c7f2b677c",
+          "4d5971e5-96b7-55c7-aee6-e0f7f91a7ebe",
+          "b8d867a2-32b2-5ab4-8df7-e6a589612baa",
+          "687cfdc8-895b-519b-a12c-e27c46caa10d",
+          "372ba757-cf27-555e-85f3-8358bd57676e"
+        ],
+        "latency_s": 11.538
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer correctly states Cameco's FY2023 net earnings attributable to equity holders as CAD 361 million and Centrus Energy's FY2023 net income as USD 84.4 million, and correctly notes they are not directly comparable without currency conversion because they are reported in different currencies."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved chunks include Cameco\u2019s FY2023 net earnings attributable to equity holders of 361 million and Centrus Energy\u2019s FY2023 net income of 84.4 million. This is sufficient to answer how their FY2023 net income compared; the extra reference commentary about differing currencies/business models is not necessary for the question.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4662,
+            "completion_tokens": 252
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4289,
+            "completion_tokens": 219
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 354,
+            "completion_tokens": 34
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4833,
+            "completion_tokens": 211
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 662,
+            "completion_tokens": 73
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4328,
+            "completion_tokens": 82
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.046085,
+        "rerank": 0.0,
+        "judge": 0.0148,
+        "total": 0.060885
+      }
+    },
+    {
+      "id": "q12",
+      "question": "How does Constellation Energy's disclosed view of nuclear fuel supply risk differ from Cameco's discussion of uranium supply risk, given their different positions in the nuclear fuel supply chain?",
+      "question_type": "cross_company_comparison",
+      "eval_type": "rubric",
+      "scoring_mode": "rubric",
+      "golden_answer": "Constellation Energy (a nuclear utility / fuel buyer) states in its FY2023 10-K that it 'does not anticipate difficulty' obtaining the uranium concentrates, conversion, enrichment, or fabrication services it needs, framing fuel procurement as a manageable, diversified-supplier risk. Cameco (a uranium producer/miner) instead describes deep producer-side geopolitical supply risk in its FY2025 AIF -- citing the Russian invasion of Ukraine, the 2024 Niger mine suspension, Kazakhstan supply-chain challenges, and sanctions/import-export restrictions as factors causing governments and utilities to re-examine sourcing from higher-risk jurisdictions.",
+      "agent": {
+        "answer": "Constellation Energy discusses nuclear fuel supply risk from the perspective of a nuclear plant operator and fuel buyer. It says nuclear fuel is sourced through long-term contracts for uranium concentrates, conversion, enrichment, and fabrication services, including some contracts sourced from Russia, and that it uses inventories, multi-year forward contractual coverage, and limits exposure to each supplier under its fuel procurement policy to reduce concentration risk and protect against supply disruptions and near-term price volatility needed to keep its nuclear fleet operating [e2694351-8b9a-513a-8148-2d185ea6f494]. It also says it works with a diverse set of domestic and international suppliers and with the U.S. government to ensure continuity of fuel supply for its reactors [e2694351-8b9a-513a-8148-2d185ea6f494].\n\nCameco discusses uranium supply risk from the perspective of an upstream supplier and fuel-cycle company. In its 2025 market discussion, Cameco says demand for uranium and nuclear fuel is increasing while future supply is not keeping pace, and attributes heightened supply risk to growing geopolitical uncertainty, shrinking secondary supplies, and a lack of investment in new capacity over the past decade [2c425312-5d83-5871-956e-7af0e0dd1faf]. It says this uncertainty about where future nuclear fuel supplies will come from has driven significant long-term contracting activity by utilities and expects continued competition to secure uranium, conversion, and enrichment services under long-term contracts with proven sustainable producers [2c425312-5d83-5871-956e-7af0e0dd1faf]. Cameco also notes, from its own supply-management perspective, that its delivery commitments depend on mined production, inventories, purchases from Inkai, long-term contracts, spot purchases, and product loans, and that its cost of sales could be affected if it cannot source uranium as planned and must buy uranium at different prices [16cc7d33-ba12-5f58-9a6b-254ae3c95b7b].\n\nSo the disclosed difference is that Constellation frames supply risk as an operational procurement and continuity issue for running its reactor fleet, managed through supplier diversification, inventory, and contract coverage [e2694351-8b9a-513a-8148-2d185ea6f494]. Cameco frames supply risk more as an industry-wide shortage and sourcing/pricing issue within the uranium and fuel-services market, driven by macro supply constraints and affecting contracting dynamics, competition for supply, and its own sourcing costs and delivery execution [2c425312-5d83-5871-956e-7af0e0dd1faf] [16cc7d33-ba12-5f58-9a6b-254ae3c95b7b].",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "e2694351-8b9a-513a-8148-2d185ea6f494",
+            "company": "Constellation Energy Corporation",
+            "ticker": "CEG",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000032/0001868275-26-000032-index.htm"
+          },
+          {
+            "chunk_id": "2c425312-5d83-5871-956e-7af0e0dd1faf",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2025,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312526116229/0001193125-26-116229-index.htm"
+          },
+          {
+            "chunk_id": "16cc7d33-ba12-5f58-9a6b-254ae3c95b7b",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2024,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312525060350/0001193125-25-060350-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "e2694351-8b9a-513a-8148-2d185ea6f494",
+          "16cc7d33-ba12-5f58-9a6b-254ae3c95b7b",
+          "2c425312-5d83-5871-956e-7af0e0dd1faf",
+          "adc22ed7-ebd0-5c27-ba14-281ecc753a1d",
+          "99252547-bdf3-545e-b2a9-0e5a275f9ac9"
+        ],
+        "latency_s": 15.302
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer correctly frames Constellation as a buyer/utility that is relatively confident it can secure needed fuel via contracts, inventories, and diversified suppliers, and Cameco as a producer/upstream supplier discussing broader geopolitical and market supply uncertainty. It also explicitly ties the difference to their opposite positions in the nuclear fuel supply chain."
+      },
+      "retrieval_score": {
+        "passed": false,
+        "reason": "The chunks support Cameco as a producer discussing heightened uranium/nuclear-fuel supply risk driven by geopolitical uncertainty, and they show Constellation as a utility/buyer procuring uranium concentrates, conversion, enrichment, and fabrication with diverse suppliers and inventories. But they do not explicitly provide the key Constellation fact that it does not anticipate difficulty obtaining the fuel and services it needs, so the buyer-side confidence piece is missing.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4253,
+            "completion_tokens": 688
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4424,
+            "completion_tokens": 422
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 1098,
+            "completion_tokens": 79
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3962,
+            "completion_tokens": 100
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0383425,
+        "rerank": 0.0,
+        "judge": 0.015335000000000001,
+        "total": 0.0536775
+      }
+    },
+    {
+      "id": "q13",
+      "question": "According to Centrus Energy's 10-K, what does the 'Import Ban Act' restrict?",
+      "question_type": "exact_term_keyword",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "The Import Ban Act bans LEU (low-enriched uranium) imports from Russia into the United States. It is discussed alongside the 'Russian Decree,' which prohibits LEU exports out of Russia absent a license -- both cited as risks given Centrus's reliance on the TENEX Supply Contract as a significant supply source to meet its delivery obligations.",
+      "agent": {
+        "answer": "According to Centrus Energy\u2019s 2024 10-K, the Import Ban Act bans imports of LEU from Russia into the United States, subject to waivers issued by the U.S. Department of Energy. [ad06d76a-5b1f-5016-a3d6-e941621e7963]",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "ad06d76a-5b1f-5016-a3d6-e941621e7963",
+            "company": "Centrus Energy Corp.",
+            "ticker": "LEU",
+            "fiscal_year": 2024,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1065059/000106505925000006/0001065059-25-000006-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "ad06d76a-5b1f-5016-a3d6-e941621e7963",
+          "4c423499-8838-5a63-94ae-c9a45e57ae69",
+          "b5fcf0f5-a5a3-50aa-9aaf-8dd3f58d1835",
+          "15f321c8-56d7-5397-bd01-ce446029c503",
+          "efa635c3-4d1a-5779-8a9d-05f59dc015dd"
+        ],
+        "latency_s": 4.797
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer correctly states that the Import Ban Act restricts imports of low-enriched uranium (LEU) from Russia into the United States, which matches the reference. The added note about DOE waivers does not contradict the reference."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved FY2024/FY2025 10-K chunks explicitly state that the Import Ban Act bans imports of LEU from Russia into the United States, which answers the question. The extra reference detail about the Russian Decree and TENEX supply risk is also present, though not necessary.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3948,
+            "completion_tokens": 115
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4119,
+            "completion_tokens": 143
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 524,
+            "completion_tokens": 61
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3631,
+            "completion_tokens": 74
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0240375,
+        "rerank": 0.0,
+        "judge": 0.0124125,
+        "total": 0.036449999999999996
+      }
+    },
+    {
+      "id": "q14",
+      "question": "What was Three Mile Island Unit 1 renamed to as part of Constellation Energy's restart plan, and what long-term customer agreement supports the restart?",
+      "question_type": "exact_term_keyword",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "Three Mile Island Unit 1 was renamed the Crane Clean Energy Center. The restart is supported by a 20-year power purchase agreement (PPA) with Microsoft, under which Microsoft will purchase the plant's output to help power its data centers in PJM with clean energy.",
+      "agent": {
+        "answer": "Three Mile Island Unit 1 was renamed the **Crane Clean Energy Center** as part of Constellation Energy\u2019s restart plan [fb57755f-812d-5e24-b3a9-b1b407c5a5de]. The restart is supported by a **20-year power purchase agreement (PPA) with Microsoft**, under which Microsoft will purchase the renewed plant\u2019s output [fb57755f-812d-5e24-b3a9-b1b407c5a5de].",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "fb57755f-812d-5e24-b3a9-b1b407c5a5de",
+            "company": "Constellation Energy Corporation",
+            "ticker": "CEG",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000032/0001868275-26-000032-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "90d9115e-3df8-5a9d-b4db-afd024ffce8e",
+          "fb57755f-812d-5e24-b3a9-b1b407c5a5de",
+          "88c3e962-4f4d-5db9-8058-e4c28d926d0e",
+          "49edec1a-c24f-53a4-a3ca-52848cde0c04",
+          "6349db16-06f0-5332-a466-95ec5fb31a12"
+        ],
+        "latency_s": 6.027
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer correctly states that Three Mile Island Unit 1 was renamed the Crane Clean Energy Center and that the restart is backed by a 20-year power purchase agreement with Microsoft. These are the key facts asked for and they match the reference."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved Constellation chunks directly state that Three Mile Island Unit 1 was renamed the Crane Clean Energy Center and that its restart is supported by a 20-year PPA with Microsoft, under which Microsoft will purchase the plant\u2019s output to help power its data centers in PJM with clean energy.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4173,
+            "completion_tokens": 155
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4344,
+            "completion_tokens": 320
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 560,
+            "completion_tokens": 63
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3841,
+            "completion_tokens": 75
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0284175,
+        "rerank": 0.0,
+        "judge": 0.013072499999999999,
+        "total": 0.04149
+      }
+    },
+    {
+      "id": "q15",
+      "question": "How did Cameco's total uranium production (its share) change from fiscal year 2023 to fiscal year 2024?",
+      "question_type": "temporal",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "Cameco's total uranium production (its share) increased from 17.6 million lbs U3O8 in 2023 to 23.4 million lbs U3O8 in 2024 -- roughly a 33% increase -- driven mainly by a 'record production' year at McArthur River/Key Lake (up from 9.4M lbs to 14.2M lbs due to improved Key Lake mill performance), while Cigar Lake production rose modestly (8.2M lbs to 9.2M lbs).",
+      "agent": {
+        "answer": "Cameco\u2019s total uranium production (its share) increased from 17.6 million pounds in fiscal 2023 to 23.4 million pounds in fiscal 2024 [06da55be-b556-59ab-9a6e-5761f954b180] [7d2f1fdd-0bee-5a5d-9012-46d5fb43db06]. That was an increase of 5.8 million pounds, or 33% year over year [06da55be-b556-59ab-9a6e-5761f954b180] [7d2f1fdd-0bee-5a5d-9012-46d5fb43db06].",
+        "answerable": true,
+        "retry_count": 1,
+        "citations": [
+          {
+            "chunk_id": "06da55be-b556-59ab-9a6e-5761f954b180",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2023,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312524075464/0001193125-24-075464-index.htm"
+          },
+          {
+            "chunk_id": "7d2f1fdd-0bee-5a5d-9012-46d5fb43db06",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2024,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312525060350/0001193125-25-060350-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "06da55be-b556-59ab-9a6e-5761f954b180",
+          "7d2f1fdd-0bee-5a5d-9012-46d5fb43db06",
+          "40d50765-80b1-5093-b0ce-a683603f5dc6",
+          "1733f91f-9e96-591d-b642-b8a7acf9fd20",
+          "5d96b788-2ca2-5036-ae93-71e07d20c904"
+        ],
+        "latency_s": 11.671
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer gives the correct production figures for 2023 and 2024 (17.6 million lbs to 23.4 million lbs) and the derived increase of 5.8 million lbs, which is about 33%, matching the reference."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved chunks contain Cameco's total uranium production for 2023 (17.6 million lbs) and 2024 (23.4 million lbs), explicitly stating a 33% increase, and they also provide the operation-level changes for Cigar Lake (8.2 to 9.2) and McArthur River/Key Lake (9.4 to 14.2), which supports the main driver of the increase. PASS",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4127,
+            "completion_tokens": 229
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4072,
+            "completion_tokens": 246
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 459,
+            "completion_tokens": 35
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4298,
+            "completion_tokens": 328
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 662,
+            "completion_tokens": 66
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3858,
+            "completion_tokens": 105
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.04496,
+        "rerank": 0.0,
+        "judge": 0.013865,
+        "total": 0.058825
+      }
+    },
+    {
+      "id": "q16",
+      "question": "How did Centrus Energy's total revenue change from fiscal year 2023 to fiscal year 2025?",
+      "question_type": "temporal",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "Centrus Energy's total revenue grew from $320.2 million in FY2023 to $448.7 million in FY2025 -- roughly a 40% increase over two years -- driven by growth in both the LEU segment (separative work units and uranium) and the Technical Solutions segment (HALEU-related contract work).",
+      "agent": {
+        "answer": "Centrus Energy\u2019s total revenue increased from $320.2 million in fiscal year 2023 to $448.7 million in fiscal year 2025 [e417791d-0324-5eed-b96c-73dfe147a9b7]. That is an increase of $128.5 million over the period [e417791d-0324-5eed-b96c-73dfe147a9b7]. The excerpt also shows total revenue of $442.0 million in 2024, indicating revenue rose sharply from 2023 to 2024 and then increased slightly again in 2025 [e417791d-0324-5eed-b96c-73dfe147a9b7].",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "e417791d-0324-5eed-b96c-73dfe147a9b7",
+            "company": "Centrus Energy Corp.",
+            "ticker": "LEU",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/0001628280-26-007117-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "e417791d-0324-5eed-b96c-73dfe147a9b7",
+          "00670cdd-d29a-5ed9-a9c4-a6dbbdaec2a6",
+          "cbef5a88-f46e-5ace-b877-b4f42f8d6dcc",
+          "9b8cb304-3bc8-5e38-9b3e-084d6e2d8f18",
+          "71f0dd2f-566f-5d1e-83e1-13b0a9868fd1"
+        ],
+        "latency_s": 6.257
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer correctly states Centrus Energy\u2019s total revenue rose from $320.2 million in FY2023 to $448.7 million in FY2025, and its derived increase of $128.5 million is arithmetically correct. The extra 2024 detail does not conflict with the reference."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved Centrus FY2025 10-K chunk contains the key total revenue figures for 2023 ($320.2 million) and 2025 ($448.7 million), which is sufficient to determine the change over the period. The reference\u2019s added explanation about segment drivers is supplementary and not necessary to answer the question as asked.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3798,
+            "completion_tokens": 201
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3969,
+            "completion_tokens": 225
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 614,
+            "completion_tokens": 77
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3482,
+            "completion_tokens": 83
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0258075,
+        "rerank": 0.0,
+        "judge": 0.01264,
+        "total": 0.0384475
+      }
+    },
+    {
+      "id": "q17",
+      "question": "How did NuScale Power's net loss change from fiscal year 2023 to fiscal year 2024?",
+      "question_type": "temporal",
+      "eval_type": "reference",
+      "scoring_mode": "reference",
+      "golden_answer": "NuScale's net loss widened from $180.1 million in FY2023 to $348.4 million in FY2024 -- roughly a 93% increase in losses -- despite revenue growing from $22.8 million to $37.0 million over the same period, driven substantially by a large negative swing in the change in fair value of warrant liabilities ($23.6M gain in 2023 vs. a $223.0M loss in 2024).",
+      "agent": {
+        "answer": "NuScale Power\u2019s net loss increased from $180.1 million in fiscal year 2023 to $348.4 million in fiscal year 2024, both reported in USD. Specifically, net loss was $(180,115) thousand in 2023 and $(348,387) thousand in 2024, an increase in net loss of $168,272 thousand ($168.3 million) year over year [96d0219d-ddd1-5d73-9efc-f8ace0203cb7].",
+        "answerable": true,
+        "retry_count": 0,
+        "citations": [
+          {
+            "chunk_id": "96d0219d-ddd1-5d73-9efc-f8ace0203cb7",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2024,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296625000024/0001822966-25-000024-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "96d0219d-ddd1-5d73-9efc-f8ace0203cb7",
+          "a11298dc-bca8-5501-8c8e-ca6eefa294b2",
+          "f3f42538-6df4-5ea8-b7e1-d9f66bde6cfd",
+          "b73cd3c7-d6a3-57c7-b0df-cafa218861fb",
+          "e8830c2d-95b7-5cfd-b924-2354a831096c"
+        ],
+        "latency_s": 6.286
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "The answer matches the key figures asked: net loss rose from $180.1 million in FY2023 to $348.4 million in FY2024. Its stated increase of $168.272 million is arithmetically correct from those amounts, so it is factually consistent with the reference."
+      },
+      "retrieval_score": {
+        "passed": true,
+        "reason": "The retrieved FY2024 10-K chunk directly provides net loss for 2024 ($348.387M) and 2023 ($180.115M), as well as revenue for both years ($37.045M vs. $22.810M) and the change in fair value of warrant liabilities ($222.999M loss in 2024 vs. $23.627M gain in 2023). These facts are sufficient to state that net loss widened by about 93% year over year and explain the main driver.",
+        "golden_chunk_id_recall": 0.0
+      },
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4002,
+            "completion_tokens": 156
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4173,
+            "completion_tokens": 152
+          }
+        ],
+        "judge": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 594,
+            "completion_tokens": 76
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3712,
+            "completion_tokens": 124
+          }
+        ],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0250575,
+        "rerank": 0.0,
+        "judge": 0.013765000000000001,
+        "total": 0.0388225
+      }
+    },
+    {
+      "id": "q18",
+      "question": "What percentage of Cameco's revenue in fiscal year 2025 came from solar panel manufacturing?",
+      "question_type": "negative_unanswerable",
+      "eval_type": "reference",
+      "scoring_mode": "negative",
+      "golden_answer": "Not present in corpus. Cameco's disclosed business segments are uranium, fuel services, and its equity-accounted interest in Westinghouse ",
+      "agent": {
+        "answer": "The provided Cameco filing excerpts do not contain information showing any revenue from solar panel manufacturing in fiscal year 2025, so the percentage cannot be determined from these excerpts. What the excerpts do show is Cameco\u2019s total 2025 revenue of CAD 3,481,933 (in the table) / CAD 3,482 million (in the highlights), and that Cameco reports revenue by uranium, fuel services, and other, with reportable segments of uranium, fuel services, and Westinghouse\u2014not solar panel manufacturing [ce0ce0b6-ae91-52ff-b3cf-6b96f9f7002d] [3c049bc9-18aa-5faf-bb6b-42c580025d72] [f05a5bb9-0160-5f91-89e1-d88680fcdfcf].",
+        "answerable": false,
+        "retry_count": 2,
+        "citations": [
+          {
+            "chunk_id": "ce0ce0b6-ae91-52ff-b3cf-6b96f9f7002d",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2025,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312526116229/0001193125-26-116229-index.htm"
+          },
+          {
+            "chunk_id": "3c049bc9-18aa-5faf-bb6b-42c580025d72",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2025,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312526116229/0001193125-26-116229-index.htm"
+          },
+          {
+            "chunk_id": "f05a5bb9-0160-5f91-89e1-d88680fcdfcf",
+            "company": "Cameco Corporation",
+            "ticker": "CCJ",
+            "fiscal_year": 2025,
+            "form_type": "40-F",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1009001/000119312526116229/0001193125-26-116229-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "ce0ce0b6-ae91-52ff-b3cf-6b96f9f7002d",
+          "976f5c5f-934e-5dd5-adcc-af039b94213a",
+          "3c049bc9-18aa-5faf-bb6b-42c580025d72",
+          "a11298dc-bca8-5501-8c8e-ca6eefa294b2",
+          "f05a5bb9-0160-5f91-89e1-d88680fcdfcf"
+        ],
+        "latency_s": 18.539
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "Agent declined (answerable=False) as expected."
+      },
+      "retrieval_score": null,
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4213,
+            "completion_tokens": 278
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3978,
+            "completion_tokens": 181
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 354,
+            "completion_tokens": 40
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4279,
+            "completion_tokens": 195
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 399,
+            "completion_tokens": 53
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4282,
+            "completion_tokens": 234
+          }
+        ],
+        "judge": [],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.058477499999999995,
+        "rerank": 0.0,
+        "judge": 0.0,
+        "total": 0.058477499999999995
+      }
+    },
+    {
+      "id": "q19",
+      "question": "Does NuScale Power own or operate any coal-fired power plants?",
+      "question_type": "negative_unanswerable",
+      "eval_type": "reference",
+      "scoring_mode": "negative",
+      "golden_answer": "Not present in corpus. NuScale is a small modular nuclear reactor (SMR) technology company; its filings mention coal only as a comparison/replacement point.",
+      "agent": {
+        "answer": "The provided excerpts do not contain information showing whether NuScale Power owns or operates any coal-fired power plants, so I cannot determine that from these filings. The excerpts describe NuScale as commercializing small modular nuclear reactor technology and discuss potential customer development of NuScale power plants, including that a NuScale plant could replace a coal-fired station, but they do not state NuScale owns or operates coal-fired plants.[c73a90c7-a162-545c-86b5-4d86f5cfd923][1ac0f13e-1453-5e14-930a-b837e0a6012e][c3e25d8e-6d2b-5709-8ac0-17cb24f6eb76]",
+        "answerable": false,
+        "retry_count": 2,
+        "citations": [
+          {
+            "chunk_id": "c73a90c7-a162-545c-86b5-4d86f5cfd923",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2023,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296624000039/0001822966-24-000039-index.htm"
+          },
+          {
+            "chunk_id": "1ac0f13e-1453-5e14-930a-b837e0a6012e",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2023,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296624000039/0001822966-24-000039-index.htm"
+          },
+          {
+            "chunk_id": "c3e25d8e-6d2b-5709-8ac0-17cb24f6eb76",
+            "company": "NuScale Power Corporation",
+            "ticker": "SMR",
+            "fiscal_year": 2023,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296624000039/0001822966-24-000039-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "c73a90c7-a162-545c-86b5-4d86f5cfd923",
+          "1ac0f13e-1453-5e14-930a-b837e0a6012e",
+          "1439a28e-1f42-56b3-89a1-539781f605d5",
+          "0056b9c9-e3f8-500d-8c70-457a0d2b0858",
+          "c3e25d8e-6d2b-5709-8ac0-17cb24f6eb76"
+        ],
+        "latency_s": 16.669
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "Agent declined (answerable=False) as expected."
+      },
+      "retrieval_score": null,
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4040,
+            "completion_tokens": 260
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 3860,
+            "completion_tokens": 127
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 338,
+            "completion_tokens": 37
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4149,
+            "completion_tokens": 111
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 334,
+            "completion_tokens": 31
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4124,
+            "completion_tokens": 228
+          }
+        ],
+        "judge": [],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0540225,
+        "rerank": 0.0,
+        "judge": 0.0,
+        "total": 0.0540225
+      }
+    },
+    {
+      "id": "q20",
+      "question": "Does Centrus Energy have lithium mining operations?",
+      "question_type": "negative_unanswerable",
+      "eval_type": "reference",
+      "scoring_mode": "negative",
+      "golden_answer": "Not present in corpus. Centrus Energy's disclosed operations are uranium enrichment and the Technical Solutions segment. No lithium mining business is mentioned in the retrieved filings.",
+      "agent": {
+        "answer": "The provided Centrus filings do not contain information confirming or denying whether Centrus Energy has lithium mining operations. What the excerpts do say is that Centrus supplies nuclear fuel components, provides enrichment and technical services, and its current uranium enrichment involves HALEU production and related capabilities for advanced nuclear fuel [fb7e153d-a53f-5d8d-badd-170b8a48debd].",
+        "answerable": false,
+        "retry_count": 2,
+        "citations": [
+          {
+            "chunk_id": "fb7e153d-a53f-5d8d-badd-170b8a48debd",
+            "company": "Centrus Energy Corp.",
+            "ticker": "LEU",
+            "fiscal_year": 2025,
+            "form_type": "10-K",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1065059/000162828026007117/0001628280-26-007117-index.htm"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "93040e38-131b-5062-9f70-7be7ac2b7ff9",
+          "f947c762-54d4-53b5-9d32-20a76cc380be",
+          "fb7e153d-a53f-5d8d-badd-170b8a48debd",
+          "9baba625-2709-52b2-8668-8b2375e8c4eb",
+          "6678efd6-0c0b-5c22-b00d-41853b78e810"
+        ],
+        "latency_s": 14.857
+      },
+      "answer_score": {
+        "passed": true,
+        "reason": "Agent declined (answerable=False) as expected."
+      },
+      "retrieval_score": null,
+      "error": null,
+      "usage": {
+        "agent": [
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4172,
+            "completion_tokens": 130
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4202,
+            "completion_tokens": 140
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 343,
+            "completion_tokens": 40
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4209,
+            "completion_tokens": 99
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 320,
+            "completion_tokens": 35
+          },
+          {
+            "model": "gpt-5.4",
+            "prompt_tokens": 4243,
+            "completion_tokens": 180
+          }
+        ],
+        "judge": [],
+        "rerank_searches": 0
+      },
+      "cost_usd": {
+        "agent": 0.0530825,
+        "rerank": 0.0,
+        "judge": 0.0,
+        "total": 0.0530825
+      }
+    }
+  ]
+}
